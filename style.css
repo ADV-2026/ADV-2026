@@ -1,0 +1,130 @@
+:root {
+  --bg: #0f1b2d;
+  --bg2: #1b2d48;
+  --text: #f4efe6;
+  --muted: #9fb0c8;
+  --gap: 8px;
+  --active: #ff8c1a;     /* orange frame for today's door */
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;           /* everything fits on one screen */
+  overflow: hidden;
+  padding: 12px;
+  gap: 10px;
+  color: var(--text);
+  font-family: "Source Code Pro", Consolas, "Courier New", monospace;
+  background: radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%);
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+h1 {
+  font-size: clamp(18px, 3vh, 30px);
+  font-weight: 700;
+  color: #00cc00;
+  text-shadow: 0 0 4px #00cc00, 0 0 10px #00cc0066;
+  letter-spacing: 1px;
+}
+h1 .year { color: #ffff66; text-shadow: 0 0 6px #ffff66aa; }
+
+#status { color: var(--muted); font-size: clamp(12px, 1.8vh, 16px); }
+
+/* ---------- the calendar grid ---------- */
+#calendar {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+}
+
+.door {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #ffffff22;
+  border-radius: var(--radius);
+  background: #24395a;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+.door img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* any PNG size fills the door */
+  display: block;
+}
+
+.door .num {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-weight: 700;
+  font-size: clamp(14px, 2.6vh, 28px);
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #0f1b2dcc;
+  color: #fff;
+  pointer-events: none;
+}
+
+.door:hover:not(.locked),
+.door:focus-visible { transform: scale(1.02); box-shadow: 0 6px 18px #0008; z-index: 2; outline: none; }
+
+/* future days: closed, not clickable */
+.door.locked { cursor: not-allowed; filter: saturate(.55) brightness(.8); }
+
+/* today's door: orange frame */
+.door.active {
+  border: 5px solid var(--active);
+  box-shadow: 0 0 0 2px #0f1b2d, 0 0 18px var(--active), inset 0 0 12px #ff8c1a55;
+  z-index: 3;
+  animation: glow 2s ease-in-out infinite;
+}
+.door.active .num { background: var(--active); color: #1a1000; }
+
+@keyframes glow {
+  50% { box-shadow: 0 0 0 2px #0f1b2d, 0 0 30px var(--active), inset 0 0 18px #ff8c1a88; }
+}
+
+/* ---------- lightbox ---------- */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000c;
+  z-index: 10;
+  cursor: zoom-out;
+}
+#lightbox[hidden] { display: none; }
+#lightbox figure { max-width: 92vw; max-height: 90vh; text-align: center; }
+#lightbox img { max-width: 92vw; max-height: 82vh; border-radius: var(--radius); border: 3px solid var(--active); }
+#lightbox figcaption { margin-top: 8px; color: var(--text); }
+#lightbox a { color: #ffff66; }
+
+@media (prefers-reduced-motion: reduce) {
+  .door, .door.active { transition: none; animation: none; }
+}
