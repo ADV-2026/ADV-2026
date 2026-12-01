@@ -7,7 +7,7 @@
   
 <script type="module">
 import init, * as bindings from './multi-scales-b27a7278e4b0fa25.js';
-const wasm = await init({ module_or_path: './multi-scales-9567af581ed65de7_bg.wasm' });
+const wasm = await init({ module_or_path: './multi-scales-34f7c093c1c7c17f_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -20,7 +20,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1b1b; }
     #the_canvas_id { width: 100%; height: 100%; display: block; }
   </style>
-<link rel="modulepreload" href="./multi-scales-b27a7278e4b0fa25.js" crossorigin="anonymous" integrity="sha384-t7+Sm+42BTwicDiiMrUcteVnjtAM/QZc9FMQNwNbxbN6drEFJI4rl56iRZB1NKXK"><link rel="preload" href="./multi-scales-9567af581ed65de7_bg.wasm" crossorigin="anonymous" integrity="sha384-HYZbt+DyduIOi7+UdnKPrFNWRHYUeaDAvuW2+n7255MBIbsxKf5SRLrkIeyeCPSO" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./multi-scales-b27a7278e4b0fa25.js" crossorigin="anonymous" integrity="sha384-t7+Sm+42BTwicDiiMrUcteVnjtAM/QZc9FMQNwNbxbN6drEFJI4rl56iRZB1NKXK"><link rel="preload" href="./multi-scales-34f7c093c1c7c17f_bg.wasm" crossorigin="anonymous" integrity="sha384-64JjZTHLug0sOkEhJ9l8yZcv7NxD1pYCkjFNMZ2xU3M0+fue5VOKFrlSbmJ9tVWz" as="fetch" type="application/wasm"></head>
 <body>
   <canvas id="the_canvas_id"></canvas>
 </body>
