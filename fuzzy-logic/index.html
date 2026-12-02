@@ -6,8 +6,8 @@
     <title>Self-parking car / truck (fuzzy logic)</title>
     
 <script type="module">
-import init, * as bindings from './fuzzy_parking-d659135b90bb2678.js';
-const wasm = await init({ module_or_path: './fuzzy_parking-9c5e98b52d7bf1a9_bg.wasm' });
+import init, * as bindings from './fuzzy_parking-243f215ae2aa8b0a.js';
+const wasm = await init({ module_or_path: './fuzzy_parking-95690a00e5675eed_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -18,11 +18,14 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 </script>
     <style>
         html, body { margin: 0; height: 100%; overflow: hidden; background: #ffffff; }
-        canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+        /* The canvas lies above the loading screen. It is transparent until the app
+           draws its first frame, which then covers the loading screen by itself. */
+        canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; z-index: 1; }
 
-        /* Shown while the WebAssembly module downloads and starts; removed by the app. */
+        /* Shown while the WebAssembly module downloads and starts (behind the canvas);
+           the app also removes it once it runs. */
         #loading {
-            position: absolute; inset: 0; z-index: 10;
+            position: absolute; inset: 0; z-index: 0; pointer-events: none;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             gap: 18px; background: #ffffff; color: #3c3c3c;
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -38,7 +41,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
         #loading.failed .text { color: #c81e1e; }
         @keyframes spin { to { transform: rotate(360deg); } }
     </style>
-<link rel="modulepreload" href="./fuzzy_parking-d659135b90bb2678.js" crossorigin="anonymous" integrity="sha384-lSM+hYy7wZtayWg4g1IZfkKJyG4xGZ0ymVYW38ctTPoqMv+/bgtRnMNG56qsG1ju"><link rel="preload" href="./fuzzy_parking-9c5e98b52d7bf1a9_bg.wasm" crossorigin="anonymous" integrity="sha384-+oeEM6j6GnK/CY1Hgk7F6sR4yFj+gFiHSKCBVLP/JzsrYrYMINs6Jojn75xB4RLe" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./fuzzy_parking-243f215ae2aa8b0a.js" crossorigin="anonymous" integrity="sha384-PF54GUNuUV9f1ooMjXhUDP33QOrP3xmaX2J59haMAI9uv/7o83rDdRBA2STNBym7"><link rel="preload" href="./fuzzy_parking-95690a00e5675eed_bg.wasm" crossorigin="anonymous" integrity="sha384-ECXUrgd/RatMgzson1IxnEdXL1IXbU1AD4lbgLDgB3v7xg0s1FIH1gPHeNfhwoUT" as="fetch" type="application/wasm"></head>
 <body>
     <canvas id="the_canvas_id"></canvas>
     <div id="loading">
