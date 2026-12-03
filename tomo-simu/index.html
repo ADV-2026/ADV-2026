@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Tomography Simulator</title>
+    <!-- Trunk builds the crate to WASM and injects the loader here -->
+    
+<script type="module">
+import init, * as bindings from './tomography-17cab0da3412c664.js';
+const wasm = await init({ module_or_path: './tomography-47ca4dda01fc1170_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: #1b1b1b; }
+        canvas { display: block; width: 100%; height: 100%; }
+    </style>
+<link rel="modulepreload" href="./tomography-17cab0da3412c664.js" crossorigin="anonymous" integrity="sha384-f1EkJ5AQ+FhAby2tStpHS07IYNuCOH6BvbG5OUWgGrQe88bpnWxgLOjXplzPYAva"><link rel="preload" href="./tomography-47ca4dda01fc1170_bg.wasm" crossorigin="anonymous" integrity="sha384-zgulfXPGDA0OzHPhzStmDzBUtXyYMW3hSEHPLbAe4CLdi02vYvJ3N8XPyvyl/F6W" as="fetch" type="application/wasm"></head>
+<body>
+    <canvas id="the_canvas_id"></canvas>
+</body>
+</html>
